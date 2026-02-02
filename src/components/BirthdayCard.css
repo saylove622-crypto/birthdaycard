@@ -1,0 +1,405 @@
+/* Card Container */
+.card-container {
+    width: 350px;
+    height: 450px;
+    position: relative;
+    cursor: pointer;
+    perspective: 1500px;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+    z-index: 10;
+}
+
+.card-container:hover:not(.is-open) {
+    transform: scale(1.02);
+}
+
+.card-container:focus {
+    outline: 3px solid #ffeb3b;
+    outline-offset: 4px;
+}
+
+/* Card Front */
+.card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #fff8dc 0%, #f5e6c8 100%);
+    border: 6px solid #cd853f;
+    border-radius: 8px;
+    box-shadow:
+        8px 8px 0 rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(139, 69, 19, 0.1);
+    backface-visibility: hidden;
+    transform-origin: left center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+    overflow: hidden;
+}
+
+.card-container.is-open .card-front {
+    transform: rotateY(-160deg);
+}
+
+.card-front-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    gap: 1rem;
+}
+
+/* Pixel Cake */
+.pixel-cake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.pixel-row {
+    display: flex;
+}
+
+.pixel {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+/* Card Front Text */
+.gift-text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    color: #8b4513;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.tap-text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.55rem;
+    color: #cd853f;
+    text-align: center;
+    animation: blink 1s ease-in-out infinite;
+    margin-top: 0.5rem;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Card Inside */
+.card-inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #fffaf0 0%, #fff8dc 100%);
+    border: 6px solid #cd853f;
+    border-radius: 8px;
+    box-shadow: inset 0 0 30px rgba(139, 69, 19, 0.15);
+    z-index: 1;
+}
+
+.card-inside-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-inside-content.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Happy Birthday Text */
+.happy-birthday-text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.3rem;
+    color: #ff6b9d;
+    text-align: center;
+    line-height: 1.8;
+    text-shadow:
+        2px 2px 0 #ffb347,
+        -1px -1px 0 #fff;
+    margin-bottom: 1.5rem;
+    animation: rainbow 3s linear infinite;
+}
+
+@keyframes rainbow {
+
+    0%,
+    100% {
+        color: #ff6b9d;
+    }
+
+    25% {
+        color: #ffb347;
+    }
+
+    50% {
+        color: #7fff7f;
+    }
+
+    75% {
+        color: #87ceeb;
+    }
+}
+
+/* Name Input Section */
+.name-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.name-label {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: #8b4513;
+}
+
+.name-input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    color: #8b4513;
+    background: #fff8dc;
+    border: 3px solid #cd853f;
+    border-radius: 4px;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    width: 200px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.name-input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.3);
+}
+
+.name-input::placeholder {
+    color: #cdb79e;
+    font-size: 0.6rem;
+}
+
+/* Decorations */
+.decorations {
+    font-size: 1.5rem;
+    letter-spacing: 0.3rem;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .card-container {
+        width: 90vw;
+        max-width: 320px;
+        height: 65vh;
+        max-height: 420px;
+    }
+
+    .pixel {
+        width: 12px;
+        height: 12px;
+    }
+
+    .gift-text {
+        font-size: 0.65rem;
+    }
+
+    .tap-text {
+        font-size: 0.45rem;
+    }
+
+    .happy-birthday-text {
+        font-size: 1rem;
+    }
+
+    .name-input {
+        width: 160px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Recipient Badge */
+.recipient-badge {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff87ab 100%);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 8px rgba(255, 107, 157, 0.4);
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Button Group */
+.button-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Shared Button Base */
+.share-button,
+.close-button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    color: #fff;
+    border: 3px solid #cd853f;
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.share-button {
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff87ab 100%);
+}
+
+.close-button {
+    background: linear-gradient(135deg, #87ceeb 0%, #6bb3d9 100%);
+}
+
+.share-button:hover,
+.close-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.share-button:active,
+.close-button:active {
+    transform: translateY(0);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+
+    .share-button,
+    .close-button,
+    .download-button {
+        font-size: 0.4rem;
+        padding: 0.5rem 0.6rem;
+    }
+
+    .recipient-badge {
+        font-size: 0.4rem;
+    }
+
+    .message-input {
+        font-size: 0.4rem;
+        width: 140px;
+    }
+}
+
+/* Message Section */
+.message-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 0.8rem;
+    width: 100%;
+}
+
+.message-input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.45rem;
+    color: #8b4513;
+    background: #fff8dc;
+    border: 3px solid #cd853f;
+    border-radius: 4px;
+    padding: 0.5rem;
+    width: 180px;
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+}
+
+.message-input:focus {
+    border-color: #ff6b9d;
+}
+
+.message-input::placeholder {
+    color: #cdb79e;
+}
+
+.message-count {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.35rem;
+    color: #cdb79e;
+}
+
+/* Download Button */
+.download-button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, #7fff7f 0%, #5cd65c 100%);
+    border: 3px solid #cd853f;
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.download-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.download-button:active {
+    transform: translateY(0);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}

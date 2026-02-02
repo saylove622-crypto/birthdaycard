@@ -1,0 +1,52 @@
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #2a1a4a 0%, #3a2a5a 100%);
+    border: 3px solid #ff6b9d;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow:
+        0 4px 20px rgba(255, 107, 157, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.3s ease-out;
+    z-index: 1000;
+}
+
+.toast-icon {
+    color: #7fff7f;
+    font-size: 1rem;
+}
+
+.toast-message {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.55rem;
+    color: #fff;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .toast {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .toast-message {
+        font-size: 0.45rem;
+    }
+}

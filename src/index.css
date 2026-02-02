@@ -1,0 +1,75 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Custom Pixel Cursors */
+html {
+  /* Dot crosshair cursor (16x16) */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='11' y='0' width='2' height='8' fill='%23ff6b9d'/%3E%3Crect x='11' y='16' width='2' height='8' fill='%23ff6b9d'/%3E%3Crect x='0' y='11' width='8' height='2' fill='%23ff6b9d'/%3E%3Crect x='16' y='11' width='8' height='2' fill='%23ff6b9d'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%23ffeb3b'/%3E%3C/svg%3E") 12 12, crosshair;
+}
+
+/* Pixel Quill Pen cursor for text input (thick) */
+input,
+textarea {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='24' y='0' width='4' height='4' fill='%23cd853f'/%3E%3Crect x='20' y='4' width='4' height='4' fill='%23cd853f'/%3E%3Crect x='16' y='8' width='4' height='4' fill='%23cd853f'/%3E%3Crect x='12' y='12' width='4' height='4' fill='%23fff8dc'/%3E%3Crect x='8' y='16' width='4' height='4' fill='%23fff8dc'/%3E%3Crect x='4' y='20' width='4' height='4' fill='%238b4513'/%3E%3Crect x='0' y='24' width='8' height='8' fill='%238b4513'/%3E%3C/svg%3E") 4 28, text;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background: linear-gradient(180deg, #2a1a4a 0%, #1a0a3a 50%, #3a2a5a 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Grid Pattern Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 0, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 255, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scanline Effect (CRT) */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 2px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 10;
+}
